@@ -1,10 +1,11 @@
 import os
 
 
-def database_path():
-    return os.getenv("SPLITBILL_DB", "splitbill.db")
+def database_path() -> str:
+    """Return the SQLite database file path from environment or default."""
+    return os.getenv("SPLITBILL_DB") or os.getenv("DB_PATH") or "splitbill.db"
 
 
-def currency_label():
-    # Copied into notifications.py as well. One of them is usually stale.
-    return os.getenv("SPLITBILL_CURRENCY", "Rs")
+def currency_label() -> str:
+    """Return the currency label used in formatted summaries."""
+    return os.getenv("SPLITBILL_CURRENCY") or os.getenv("CURRENCY") or "Rs"
