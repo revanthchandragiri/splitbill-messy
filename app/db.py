@@ -1,6 +1,6 @@
+import sqlite3
 from collections.abc import Iterator
 from contextlib import closing, contextmanager
-import sqlite3
 
 from app.config import database_path
 

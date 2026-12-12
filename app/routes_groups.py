@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from fastapi import APIRouter, Depends
 
 from app.db import get_group, insert_group
@@ -15,6 +17,9 @@ def get_existing_group(group_id: int) -> dict:
     return group
 
 
+GroupDep = Annotated[dict, Depends(get_existing_group)]
+
+
 @router.post("/groups", status_code=201)
 def post_group(payload: GroupCreate) -> dict:
     """Create a new group with ordered participants."""
@@ -23,6 +28,6 @@ def post_group(payload: GroupCreate) -> dict:
 
 
 @router.get("/groups/{group_id}")
-def read_group(group: dict = Depends(get_existing_group)) -> dict:
+def read_group(group: GroupDep) -> dict:
     """Return a group and its ordered participants."""
     return group
